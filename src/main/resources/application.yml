@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: linkflow
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/linkflow?serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME:linkflow}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        type:
+          preferred_instant_jdbc_type: TIMESTAMP
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  short-code:
+    length: 7
+    max-attempts: 5
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: ${JWT_EXPIRATION:PT24H}
+  cache:
+    link-ttl: ${LINK_CACHE_TTL:PT1H}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    window: PT1M
+    redirect-limit: 120
+    auth-limit: 10
+    api-limit: 60
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

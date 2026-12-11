@@ -1,0 +1,7 @@
+target/
+.env
+.git/
+.idea/
+postman/
+docs/
+*.md
